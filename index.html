@@ -3,154 +3,490 @@
 <head>
 <title>Birthday Treat? 🎂💙</title>
 
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <style>
-*{box-sizing:border-box}
+
+*{
+    box-sizing:border-box;
+}
 
 body{
     margin:0;
-    height:100vh;
+    min-height:100vh;
+    width:100%;
     display:flex;
     justify-content:center;
     align-items:center;
     overflow:hidden;
+
     font-family:"Segoe Script",cursive;
-    background:linear-gradient(135deg,#bde0fe,#dbeafe,#f0e7ff);
-    color:#315b7d;
+
+    background:
+    radial-gradient(circle at top left,#ffd6e8 0%,transparent 35%),
+    radial-gradient(circle at bottom right,#b9e6ff 0%,transparent 40%),
+    linear-gradient(135deg,#ffc9df,#d7c8ff,#aee3ff);
+
+    color:#536b91;
 }
+
+/* Floating background hearts */
+
+body::before,
+body::after{
+    content:"💗";
+    position:absolute;
+    font-size:70px;
+    opacity:.18;
+    animation:floatHeart 4s infinite ease-in-out;
+}
+
+body::before{
+    left:8%;
+    top:10%;
+}
+
+body::after{
+    content:"🩵";
+    right:8%;
+    bottom:10%;
+    animation-delay:2s;
+}
+
+@keyframes floatHeart{
+    50%{
+        transform:translateY(-20px) rotate(10deg);
+    }
+}
+
+/* Main card */
 
 .card{
-    width:88%;
-    max-width:420px;
-    padding:38px 22px;
+    width:92%;
+    min-height:75vh;
+    max-width:650px;
+
+    padding:50px 30px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
     text-align:center;
-    background:rgba(255,255,255,.72);
-    backdrop-filter:blur(15px);
+
+    background:rgba(255,255,255,.62);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
     border:2px solid rgba(255,255,255,.8);
-    border-radius:35px;
-    box-shadow:0 15px 45px rgba(70,130,180,.25);
-}
 
-h1{font-size:35px;margin:10px}
-h2{font-size:27px}
+    border-radius:40px;
 
-p{font-size:18px;line-height:1.6}
+    box-shadow:
+    0 20px 60px rgba(100,120,180,.25);
 
-button{
-    border:0;
-    padding:14px 28px;
-    border-radius:30px;
-    font-size:17px;
-    font-family:inherit;
-    cursor:pointer;
-    margin:10px;
-    transition:.3s;
-}
-
-#yes{
-    background:#5da9e9;
-    color:white;
-    box-shadow:0 6px 15px #8fc7ef;
-}
-
-#no{
-    background:white;
-    color:#5d7890;
     position:relative;
+    z-index:2;
 }
-
-.hidden{display:none}
 
 .emoji{
-    font-size:45px;
+    font-size:65px;
     animation:float 2s infinite ease-in-out;
 }
 
 @keyframes float{
-    50%{transform:translateY(-12px) rotate(5deg)}
+
+    50%{
+        transform:translateY(-15px) rotate(5deg);
+    }
+
 }
 
+h1{
+    font-size:42px;
+    margin:15px 0;
+}
+
+h2{
+    font-size:30px;
+    margin:15px 0;
+}
+
+p{
+    font-size:20px;
+    line-height:1.7;
+}
+
+/* Buttons */
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    margin-top:20px;
+    min-height:90px;
+}
+
+button{
+
+    border:0;
+
+    padding:15px 32px;
+
+    border-radius:35px;
+
+    font-size:19px;
+
+    font-family:inherit;
+
+    cursor:pointer;
+
+    transition:
+    transform .3s,
+    width .3s,
+    height .3s,
+    font-size .3s;
+
+}
+
+#yes{
+
+    background:linear-gradient(135deg,#67bdf5,#6f9ff5);
+
+    color:white;
+
+    box-shadow:
+    0 8px 20px rgba(70,150,230,.35);
+
+}
+
+#yes:hover{
+    transform:scale(1.08);
+}
+
+#no{
+
+    background:white;
+
+    color:#71839c;
+
+    box-shadow:
+    0 5px 15px rgba(100,120,150,.15);
+
+}
+
+/* Different NO stages */
+
+.no-small{
+    transform:scale(.65);
+    opacity:.8;
+}
+
+.no-tiny{
+    transform:scale(.35);
+    opacity:.45;
+}
+
+.no-gone{
+    transform:scale(.15);
+    opacity:.15;
+}
+
+/* Result */
+
+.hidden{
+    display:none;
+}
+
+.resultEmoji{
+    font-size:70px;
+    animation:bounce 1s infinite alternate;
+}
+
+@keyframes bounce{
+
+    to{
+        transform:translateY(-15px) scale(1.05);
+    }
+
+}
+
+/* Confetti */
+
 .confetti{
-    position:absolute;
+
+    position:fixed;
+
     font-size:25px;
+
+    pointer-events:none;
+
+    z-index:10;
+
     animation:fall 3s linear forwards;
+
 }
 
 @keyframes fall{
-    from{transform:translateY(-50px) rotate(0)}
-    to{transform:translateY(110vh) rotate(360deg)}
+
+    from{
+        transform:translateY(-60px) rotate(0deg);
+    }
+
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+
 }
+
+/* Mobile */
+
+@media(max-width:600px){
+
+    .card{
+        width:94%;
+        min-height:82vh;
+        padding:35px 18px;
+        border-radius:30px;
+    }
+
+    .emoji{
+        font-size:50px;
+    }
+
+    h1{
+        font-size:32px;
+    }
+
+    h2{
+        font-size:24px;
+    }
+
+    p{
+        font-size:17px;
+    }
+
+    button{
+        padding:13px 24px;
+        font-size:17px;
+    }
+
+}
+
 </style>
 </head>
+
 
 <body>
 
 <div class="card">
 
-<div class="emoji">🎂💙✨</div>
+    <div id="question">
 
-<h1>Hey Birthday Star!</h1>
+        <div class="emoji">
+            🎂💙✨
+        </div>
 
-<p>
-One very important question for you... 👀
-</p>
+        <h1>Hey Birthday Star! 🥹</h1>
 
-<h2>Will you give me a birthday treat? 🥹🎁</h2>
+        <p>
+            I have one very important question for you... 👀💗
+        </p>
 
-<button id="yes" onclick="yesClicked()">YES 💙</button>
-<button id="no" onclick="noClicked()">NO 🙈</button>
+        <h2>
+            Will you give me a birthday treat? 🎁🧋
+        </h2>
 
-<div id="result" class="hidden">
+        <div class="buttons">
 
-<h1>YAYYY! 🥳💙</h1>
+            <button id="yes" onclick="yesClicked()">
+                YES 💙
+            </button>
 
-<p>
-I knew you'd say YES! 😌✨
-<br><br>
-So... get ready for my birthday treat! 🎂🍕🧋
-<br><br>
-It's officially a date with delicious food! 💙
-</p>
+            <button id="no" onclick="noClicked()">
+                NO 🙈
+            </button>
 
-<h2>Thank Youuu! 🫶🏻✨</h2>
+        </div>
+
+    </div>
+
+
+    <!-- RESULT PAGE -->
+
+    <div id="result" class="hidden">
+
+        <div class="resultEmoji">
+            🥳🎂💙✨
+        </div>
+
+        <h1>
+            YAYYYY! 😭💙
+        </h1>
+
+        <p>
+            I KNEW you'd say YES! 😌✨
+            <br><br>
+
+            Sooo... get ready for my birthday treat! 🎂🍕🧋
+            <br><br>
+
+            It's officially a date with delicious food! 😭💗
+        </p>
+
+        <h2>
+            Thank Youuu! 🫶🏻✨
+        </h2>
+
+    </div>
 
 </div>
 
-</div>
 
 <script>
+
+let noCount = 0;
+
 
 function noClicked(){
 
     const no = document.getElementById("no");
+    const yes = document.getElementById("yes");
 
-    no.style.position="fixed";
+    noCount++;
 
-    no.style.left=Math.random()*75+"%";
-    no.style.top=Math.random()*75+"%";
 
-    no.innerHTML=["Nice try 😂","Nope 😌","Think again 👀","You can't escape! 💙"]
-    [Math.floor(Math.random()*4)];
+    /* FIRST NO */
+
+    if(noCount === 1){
+
+        no.style.position = "fixed";
+
+        no.style.left =
+            Math.random() * 65 + 15 + "%";
+
+        no.style.top =
+            Math.random() * 65 + 15 + "%";
+
+        no.innerHTML = "Nice try 😂";
+
+    }
+
+
+    /* SECOND NO */
+
+    else if(noCount === 2){
+
+        no.style.position = "relative";
+
+        no.style.left = "0";
+        no.style.top = "0";
+
+        no.classList.add("no-small");
+
+        no.innerHTML = "NO? 😭";
+
+        yes.style.transform = "scale(1.25)";
+
+    }
+
+
+    /* THIRD NO */
+
+    else if(noCount === 3){
+
+        no.classList.remove("no-small");
+
+        no.classList.add("no-tiny");
+
+        no.innerHTML = "nooo 🥺";
+
+        yes.style.transform = "scale(1.5)";
+
+    }
+
+
+    /* FOURTH NO */
+
+    else{
+
+        no.classList.remove("no-tiny");
+
+        no.classList.add("no-gone");
+
+        no.innerHTML = "🙈";
+
+        yes.style.transform = "scale(1.8)";
+
+        setTimeout(function(){
+
+            no.style.display = "none";
+
+        },500);
+
+    }
+
 }
+
 
 function yesClicked(){
 
-    document.getElementById("yes").style.display="none";
-    document.getElementById("no").style.display="none";
+    document.getElementById("question").style.display = "none";
 
-    document.getElementById("result").classList.remove("hidden");
+    document.getElementById("result")
+        .classList.remove("hidden");
 
-    for(let i=0;i<35;i++){
 
-        let c=document.createElement("div");
+    /* Confetti */
 
-        c.className="confetti";
-        c.innerHTML=["💙","🎉","✨","🎂","🩵"][Math.floor(Math.random()*5)];
+    const emojis = [
+        "💙",
+        "🩵",
+        "💗",
+        "🎉",
+        "✨",
+        "🎂",
+        "🥳",
+        "🧁"
+    ];
 
-        c.style.left=Math.random()*100+"%";
-        c.style.animationDelay=Math.random()*1.5+"s";
+
+    for(let i=0;i<60;i++){
+
+        let c = document.createElement("div");
+
+        c.className = "confetti";
+
+        c.innerHTML =
+            emojis[Math.floor(Math.random()*emojis.length)];
+
+
+        c.style.left =
+            Math.random()*100 + "%";
+
+
+        c.style.animationDelay =
+            Math.random()*2 + "s";
+
+
+        c.style.fontSize =
+            (18 + Math.random()*20) + "px";
+
 
         document.body.appendChild(c);
+
+
+        setTimeout(function(){
+
+            c.remove();
+
+        },5000);
+
     }
+
 }
 
 </script>
