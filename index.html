@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Birthday Treat? 🎂💙</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:"Segoe Script",cursive;
+    background:linear-gradient(135deg,#bde0fe,#dbeafe,#f0e7ff);
+    color:#315b7d;
+}
+
+.card{
+    width:88%;
+    max-width:420px;
+    padding:38px 22px;
+    text-align:center;
+    background:rgba(255,255,255,.72);
+    backdrop-filter:blur(15px);
+    border:2px solid rgba(255,255,255,.8);
+    border-radius:35px;
+    box-shadow:0 15px 45px rgba(70,130,180,.25);
+}
+
+h1{font-size:35px;margin:10px}
+h2{font-size:27px}
+
+p{font-size:18px;line-height:1.6}
+
+button{
+    border:0;
+    padding:14px 28px;
+    border-radius:30px;
+    font-size:17px;
+    font-family:inherit;
+    cursor:pointer;
+    margin:10px;
+    transition:.3s;
+}
+
+#yes{
+    background:#5da9e9;
+    color:white;
+    box-shadow:0 6px 15px #8fc7ef;
+}
+
+#no{
+    background:white;
+    color:#5d7890;
+    position:relative;
+}
+
+.hidden{display:none}
+
+.emoji{
+    font-size:45px;
+    animation:float 2s infinite ease-in-out;
+}
+
+@keyframes float{
+    50%{transform:translateY(-12px) rotate(5deg)}
+}
+
+.confetti{
+    position:absolute;
+    font-size:25px;
+    animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+    from{transform:translateY(-50px) rotate(0)}
+    to{transform:translateY(110vh) rotate(360deg)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="emoji">🎂💙✨</div>
+
+<h1>Hey Birthday Star!</h1>
+
+<p>
+One very important question for you... 👀
+</p>
+
+<h2>Will you give me a birthday treat? 🥹🎁</h2>
+
+<button id="yes" onclick="yesClicked()">YES 💙</button>
+<button id="no" onclick="noClicked()">NO 🙈</button>
+
+<div id="result" class="hidden">
+
+<h1>YAYYY! 🥳💙</h1>
+
+<p>
+I knew you'd say YES! 😌✨
+<br><br>
+So... get ready for my birthday treat! 🎂🍕🧋
+<br><br>
+It's officially a date with delicious food! 💙
+</p>
+
+<h2>Thank Youuu! 🫶🏻✨</h2>
+
+</div>
+
+</div>
+
+<script>
+
+function noClicked(){
+
+    const no = document.getElementById("no");
+
+    no.style.position="fixed";
+
+    no.style.left=Math.random()*75+"%";
+    no.style.top=Math.random()*75+"%";
+
+    no.innerHTML=["Nice try 😂","Nope 😌","Think again 👀","You can't escape! 💙"]
+    [Math.floor(Math.random()*4)];
+}
+
+function yesClicked(){
+
+    document.getElementById("yes").style.display="none";
+    document.getElementById("no").style.display="none";
+
+    document.getElementById("result").classList.remove("hidden");
+
+    for(let i=0;i<35;i++){
+
+        let c=document.createElement("div");
+
+        c.className="confetti";
+        c.innerHTML=["💙","🎉","✨","🎂","🩵"][Math.floor(Math.random()*5)];
+
+        c.style.left=Math.random()*100+"%";
+        c.style.animationDelay=Math.random()*1.5+"s";
+
+        document.body.appendChild(c);
+    }
+}
+
+</script>
+
+</body>
+</html>
